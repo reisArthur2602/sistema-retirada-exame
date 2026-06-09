@@ -1,6 +1,5 @@
-import { ArrowLeft, CheckCircle, Download, FileText, Shield, Upload } from 'lucide-react';
+import { FileText, ScrollText, ShieldCheck } from 'lucide-react';
 import { type Metadata } from 'next';
-import Link from 'next/link';
 import { redirect } from 'next/navigation';
 
 import { Logo } from '@/components/logo';
@@ -13,150 +12,41 @@ export const metadata: Metadata = {
     description: 'Acesse o sistema MeuExame com suas credenciais.',
 };
 
-/* ── Cards decorativos flutuantes ────────────────────────────────── */
-
-const FloatingExamCard = () => (
-    <div className="rounded-2xl border border-border bg-card shadow-xl overflow-hidden w-72">
-        <div className="px-4 py-3 border-b border-border bg-muted/30 flex items-center gap-2.5">
-            <div className="size-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                <FileText className="size-3.5 text-primary" />
-            </div>
-            <div className="flex-1 min-w-0">
-                <p className="text-xs font-semibold text-foreground truncate">Resultado de exame</p>
-                <p className="text-[10px] text-muted-foreground">Protocolo #2026-4892</p>
-            </div>
-            <span className="shrink-0 bg-green-500/15 text-green-400 border border-green-500/20 text-[10px] rounded-full px-2 py-0.5 font-medium">
-                Disponível
-            </span>
-        </div>
-        <div className="px-4 py-3 space-y-2.5">
-            {[
-                { label: 'Paciente', value: 'Maria da Silva' },
-                { label: 'CPF', value: '•••.456.789-••' },
-                { label: 'Protocolo', value: '2026-4892' },
-            ].map((row) => (
-                <div key={row.label} className="flex items-center gap-3">
-                    <p className="w-16 shrink-0 text-[10px] text-muted-foreground">{row.label}</p>
-                    <p className="text-xs font-medium text-foreground">{row.value}</p>
-                </div>
-            ))}
-        </div>
-        <div className="px-4 pb-4">
-            <div className="bg-primary/10 border border-primary/20 text-primary rounded-xl py-2 text-xs font-semibold flex items-center justify-center gap-1.5">
-                <Download className="size-3" />
-                Baixar PDF
-            </div>
-        </div>
-    </div>
-);
-
-const FloatingActivityCard = () => (
-    <div className="rounded-2xl border border-border bg-card shadow-xl p-4 w-64 space-y-3">
-        <div className="flex items-center justify-between mb-1">
-            <p className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">
-                Atividade recente
-            </p>
-            <span className="size-2 rounded-full bg-green-500 animate-pulse" />
-        </div>
-        {[
-            {
-                icon: Download,
-                color: 'text-green-400 bg-green-500/10',
-                text: 'Maria baixou o resultado',
-                time: 'agora',
-            },
-            {
-                icon: Upload,
-                color: 'text-primary bg-primary/10',
-                text: 'Novo exame cadastrado',
-                time: '3 min',
-            },
-            {
-                icon: Shield,
-                color: 'text-blue-400 bg-blue-500/10',
-                text: 'Acesso validado com CPF',
-                time: '8 min',
-            },
-            {
-                icon: CheckCircle,
-                color: 'text-indigo-400 bg-indigo-500/10',
-                text: 'Auditoria registrada',
-                time: '15 min',
-            },
-        ].map((item, i) => (
-            <div key={i} className="flex items-start gap-2.5">
-                <div
-                    className={`size-6 rounded-lg flex items-center justify-center shrink-0 ${item.color}`}
-                >
-                    <item.icon className="size-3" />
-                </div>
-                <div className="flex-1 min-w-0">
-                    <p className="text-[11px] text-foreground leading-relaxed">{item.text}</p>
-                    <p className="text-[10px] text-muted-foreground">{item.time}</p>
-                </div>
-            </div>
-        ))}
-    </div>
-);
-
-/* ── Page ────────────────────────────────────────────────────────── */
+const HIGHLIGHTS = [
+    {
+        icon: FileText,
+        title: 'Cadastre e entregue resultados',
+        description: 'Suba o laudo em PDF e gere o link de acesso do paciente em segundos.',
+    },
+    {
+        icon: ShieldCheck,
+        title: 'Acesso protegido',
+        description:
+            'Cada paciente acessa apenas o próprio resultado, validado por CPF e protocolo.',
+    },
+    {
+        icon: ScrollText,
+        title: 'Tudo registrado',
+        description: 'Cadastros, downloads e acessos ficam guardados na auditoria do sistema.',
+    },
+];
 
 const LoginPage = async () => {
     const session = await getSession();
     if (session) redirect('/upload');
 
     return (
-        <div className="min-h-dvh flex flex-col items-center justify-center bg-background relative overflow-hidden px-4 py-12">
-            {/* Glow radial no topo */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 pointer-events-none">
-                <div className="size-150 rounded-full bg-primary/15 blur-3xl -translate-y-1/2" />
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 size-80 rounded-full bg-indigo-500/10 blur-2xl -translate-y-1/3" />
-            </div>
-
-            {/* Grade decorativa */}
-            <div className="absolute inset-0 pointer-events-none bg-grid-pattern" />
-
-            {/* Card flutuante esquerdo (xl) */}
-            <div
-                className="hidden xl:block absolute top-1/2 pointer-events-none opacity-50 select-none"
-                style={{
-                    left: 'max(2rem, calc(50% - 580px))',
-                    transform: 'translateY(-50%) rotate(-4deg)',
-                }}
-            >
-                <FloatingExamCard />
-            </div>
-
-            {/* Card flutuante direito (xl) */}
-            <div
-                className="hidden xl:block absolute top-1/2 pointer-events-none opacity-50 select-none"
-                style={{
-                    right: 'max(2rem, calc(50% - 580px))',
-                    transform: 'translateY(-50%) rotate(4deg)',
-                }}
-            >
-                <FloatingActivityCard />
-            </div>
-
-            {/* Conteúdo principal */}
-            <div className="relative z-10 w-full max-w-sm">
-                {/* Logo + badge */}
-                <div className="text-center mb-8 space-y-3 flex flex-col">
-                    <Logo className="justify-center" />
-                </div>
-
-                {/* Card de login */}
-                <div className="bg-card border border-border rounded-2xl shadow-xl overflow-hidden">
-                    {/* Stripe de cor no topo */}
-                    <div className="h-1 bg-linear-to-r from-blue-500 via-primary to-indigo-600" />
-
-                    <div className="px-8 pt-7 pb-8">
-                        <div className="mb-6">
-                            <h1 className="text-xl font-bold text-foreground">
+        <div className="min-h-dvh grid lg:grid-cols-2">
+            {/* ── Lado esquerdo: formulário ── */}
+            <div className="flex flex-col bg-background px-6 py-10 sm:px-12">
+                <div className="flex-1 flex flex-col justify-center">
+                    <div className="w-full max-w-sm mx-auto">
+                        <div className="mb-8">
+                            <h1 className="text-2xl font-bold text-foreground tracking-tight">
                                 Bem-vindo de volta
                             </h1>
-                            <p className="text-sm text-muted-foreground mt-1">
-                                Entre com suas credenciais para acessar o sistema.
+                            <p className="text-sm text-muted-foreground mt-1.5">
+                                Entre com suas credenciais para acessar o painel.
                             </p>
                         </div>
 
@@ -164,17 +54,52 @@ const LoginPage = async () => {
                     </div>
                 </div>
 
-                {/* Links abaixo do card */}
-                <div className="flex items-center justify-between mt-6 px-1">
-                    <Link
-                        href="/"
-                        className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
-                    >
-                        <ArrowLeft className="size-3.5" />
-                        Voltar ao site
-                    </Link>
-                    <p className="text-xs text-muted-foreground">© 2026 MeuExame</p>
+                <p className="text-xs text-muted-foreground text-center">© 2026 MeuExame</p>
+            </div>
+
+            {/* ── Lado direito: painel da marca ── */}
+            <div className="hidden lg:flex relative flex-col justify-between overflow-hidden bg-[#101a3d] text-white px-12 py-12">
+                {/* Glows de fundo */}
+                <div className="absolute -top-32 -right-20 size-96 rounded-full bg-primary/25 blur-3xl pointer-events-none" />
+                <div className="absolute bottom-0 -left-24 size-80 rounded-full bg-sky-400/10 blur-3xl pointer-events-none" />
+
+                <div className="relative z-10">
+                    <Logo variant="light" />
                 </div>
+
+                <div className="relative z-10 max-w-md">
+                    <h2 className="text-4xl font-extrabold leading-[1.1] tracking-tight">
+                        Resultados de exames,
+                        <br />
+                        <span className="inline-block rounded-2xl bg-sky-300 px-3 pb-1 text-[#101a3d] mt-2">
+                            online e seguros
+                        </span>
+                    </h2>
+                    <p className="mt-6 text-lg text-white/65 leading-relaxed">
+                        O painel da equipe para cadastrar laudos e entregar resultados aos pacientes
+                        com rastreabilidade total.
+                    </p>
+
+                    <div className="mt-10 space-y-5">
+                        {HIGHLIGHTS.map((item) => (
+                            <div key={item.title} className="flex items-start gap-4">
+                                <div className="size-10 rounded-xl bg-white/8 border border-white/10 flex items-center justify-center shrink-0">
+                                    <item.icon className="size-5 text-sky-300" />
+                                </div>
+                                <div>
+                                    <p className="text-sm font-semibold text-white">{item.title}</p>
+                                    <p className="text-sm text-white/55 mt-0.5 leading-relaxed">
+                                        {item.description}
+                                    </p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+
+                <p className="relative z-10 text-sm text-white/40">
+                    Acesso restrito à equipe da clínica.
+                </p>
             </div>
         </div>
     );

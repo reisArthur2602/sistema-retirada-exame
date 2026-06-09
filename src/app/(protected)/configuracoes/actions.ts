@@ -1,9 +1,10 @@
 'use server';
 
 import { testFtpConnection } from '@/lib/ftp';
-import { testZapiConnection } from '@/lib/zapi';
 import prisma from '@/lib/prisma';
+import { testZapiConnection } from '@/lib/zapi';
 import { requirePermission } from '@/utils/require-permission';
+import { revalidatePath } from 'next/cache';
 
 /* ─── Z-API ─────────────────────────────────────────────────────── */
 
@@ -36,7 +37,7 @@ export const getZapiConfigAction = async (): Promise<ZapiConfig> => {
 };
 
 export const saveZapiConfigAction = async (
-    data: ZapiConfig,
+    data: ZapiConfig
 ): Promise<{ success: boolean; message: string }> => {
     const session = await requirePermission(['SUPER_ADMIN']);
 
@@ -54,6 +55,7 @@ export const saveZapiConfigAction = async (
         },
     });
 
+    revalidatePath('/auditoria');
     return { success: true, message: 'Configurações salvas com sucesso.' };
 };
 
@@ -107,7 +109,7 @@ export const getFtpConfigAction = async (): Promise<FtpConfig> => {
 };
 
 export const saveFtpConfigAction = async (
-    data: FtpConfig,
+    data: FtpConfig
 ): Promise<{ success: boolean; message: string }> => {
     const session = await requirePermission(['SUPER_ADMIN']);
 
@@ -121,10 +123,15 @@ export const saveFtpConfigAction = async (
         data: {
             tipo: 'CONFIGURACAO_FTP',
             usuarioId: session.id,
-            detalhes: { host: data.host, porta: data.porta, caminho: data.caminho, ativo: data.ativo },
+            detalhes: {
+                host: data.host,
+                porta: data.porta,
+                caminho: data.caminho,
+                ativo: data.ativo,
+            },
         },
     });
-
+    revalidatePath('/auditoria');
     return { success: true, message: 'Configurações de FTP salvas com sucesso.' };
 };
 

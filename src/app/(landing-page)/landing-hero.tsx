@@ -1,11 +1,4 @@
-import {
-    ArrowRight,
-    CheckCircle,
-    Download,
-    FileText,
-    MessageSquare,
-    ShieldCheck,
-} from 'lucide-react';
+import { ArrowRight, CheckCircle, Download, FileText, MessageSquare } from 'lucide-react';
 import Link from 'next/link';
 
 import { LandingHeader } from './landing-header';
@@ -44,14 +37,12 @@ const HeroVisual = () => (
                         <p className="text-[10px] text-white/40 uppercase tracking-wider mb-0.5">
                             WhatsApp
                         </p>
-                        <p className="text-sm font-semibold text-white leading-none">
-                            Clínica MeuExame
-                        </p>
+                        <p className="text-sm font-semibold text-white leading-none">MeuExame</p>
                     </div>
                     <p className="text-[10px] text-white/35 shrink-0 mt-0.5">agora</p>
                 </div>
                 <p className="text-sm text-white/60 leading-relaxed mt-1.5">
-                    Olá, Maria! Seu resultado já está disponível. Acesse pelo link 🔗
+                    Olá, Arthur! Seu resultado já está disponível. Acesse pelo link 🔗
                 </p>
             </div>
         </div>
@@ -79,7 +70,7 @@ const HeroVisual = () => (
 
             <div className="space-y-2.5 pb-4 mb-4 border-b border-white/8">
                 {[
-                    { label: 'Paciente', value: 'Maria da Silva' },
+                    { label: 'Paciente', value: 'Arthur Reis' },
                     { label: 'Protocolo', value: '#2026-4892' },
                     { label: 'Emitido em', value: '06 de jun. de 2026' },
                 ].map((row) => (
@@ -125,7 +116,7 @@ export const LandingHero = () => (
 
         <LandingHeader />
 
-        <section className="relative z-10 max-w-6xl mx-auto w-full px-6 pt-16 pb-24 lg:pt-20 lg:pb-48">
+        <section className="relative z-10 max-w-6xl mx-auto w-full px-6 pt-24 pb-32 lg:pt-32 lg:pb-56">
             <div className="grid lg:grid-cols-[1fr_auto] gap-12 lg:gap-20 items-center">
                 {/* ── Texto ── */}
                 <div className="max-w-2xl">
@@ -155,35 +146,18 @@ export const LandingHero = () => (
                     <div className="mt-10 flex flex-col sm:flex-row gap-3">
                         <Link
                             href="/exame"
-                            className="inline-flex items-center justify-center gap-2 rounded-full bg-sky-300 text-[#101a3d] hover:bg-sky-200 font-semibold px-7 py-3.5 text-base transition-colors"
+                            className="inline-flex items-center justify-center gap-2 rounded-full bg-sky-300 text-[#101a3d] hover:bg-sky-200 font-semibold px-7 py-3.5 text-base transition-colors flex-1"
                         >
                             <Download className="size-5" />
                             Acessar meu exame
                         </Link>
-                        <a
+                        <Link
                             href="#como-funciona"
-                            className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 hover:bg-white/10 text-white font-medium px-7 py-3.5 text-base transition-colors"
+                            className=" flex-1 inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 hover:bg-white/10 text-white font-medium px-7 py-3.5 text-base transition-colors"
                         >
                             Como funciona
                             <ArrowRight className="size-4" />
-                        </a>
-                    </div>
-
-                    {/* Trust pills */}
-                    <div className="mt-8 flex flex-wrap items-center gap-4">
-                        {[
-                            { icon: ShieldCheck, text: 'Sem cadastro' },
-                            { icon: ShieldCheck, text: 'Sem senha' },
-                            { icon: ShieldCheck, text: 'Qualquer dispositivo' },
-                        ].map((item) => (
-                            <span
-                                key={item.text}
-                                className="inline-flex items-center gap-1.5 text-sm text-white/55"
-                            >
-                                <CheckCircle className="size-3.5 text-sky-300/70 shrink-0" />
-                                {item.text}
-                            </span>
-                        ))}
+                        </Link>
                     </div>
                 </div>
 

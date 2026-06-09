@@ -1,4 +1,3 @@
-import { Activity } from 'lucide-react';
 import Link from 'next/link';
 
 import { cn } from '@/lib/utils';
@@ -11,10 +10,27 @@ type LogoProps = {
 };
 
 const config = {
-    sm: { box: 'size-8', icon: 'size-4', text: 'text-lg', gap: 'gap-2' },
-    md: { box: 'size-9', icon: 'size-[18px]', text: 'text-xl', gap: 'gap-2.5' },
-    lg: { box: 'size-11', icon: 'size-5', text: 'text-2xl', gap: 'gap-3' },
+    sm: { box: 'size-8', icon: 'size-[18px]', text: 'text-lg', gap: 'gap-2' },
+    md: { box: 'size-9', icon: 'size-5', text: 'text-xl', gap: 'gap-2.5' },
+    lg: { box: 'size-11', icon: 'size-6', text: 'text-2xl', gap: 'gap-3' },
 };
+
+/* Marca: pulso de ECG dentro de um cartão, com um ponto de "resultado pronto". */
+const PulseMark = ({ className }: { className?: string }) => (
+    <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={2.4}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={className}
+        aria-hidden
+    >
+        <path d="M2.5 13h3.4l1.7-3.2 2.5 6.4 2-9 1.8 5.8h2.6" />
+        <circle cx="20" cy="13" r="1.5" fill="currentColor" stroke="none" />
+    </svg>
+);
 
 export const Logo = ({ href = '/', className, size = 'md', variant = 'default' }: LogoProps) => {
     const c = config[size];
@@ -23,30 +39,27 @@ export const Logo = ({ href = '/', className, size = 'md', variant = 'default' }
     return (
         <Link href={href} className={cn('inline-flex items-center group', c.gap, className)}>
             <div className="relative">
-                {/* Soft ambient glow — pulses slowly */}
-                <div className="absolute -inset-0.5 rounded-2xl bg-blue-500/20 blur-sm animate-pulse" />
+                {/* Brilho ambiente suave */}
+                <div className="absolute -inset-1 rounded-2xl bg-blue-500/30 blur-md opacity-60 transition-opacity duration-300 group-hover:opacity-100" />
 
-                {/* Hover glow — stronger, appears on hover */}
-                <div className="absolute -inset-1 rounded-2xl bg-blue-500/40 blur-md opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-
-                {/* Icon container with gradient */}
+                {/* Cartão com gradiente */}
                 <div
                     className={cn(
-                        'relative flex items-center justify-center rounded-xl',
-                        'bg-linear-to-br from-blue-400 via-blue-500 to-indigo-700',
-                        'shadow-md shadow-blue-500/30',
-                        'transition-transform duration-200 ease-out group-hover:scale-110',
+                        'relative flex items-center justify-center rounded-[0.7rem]',
+                        'bg-linear-to-br from-sky-400 via-blue-500 to-indigo-700',
+                        'shadow-lg shadow-blue-500/30 ring-1 ring-white/15',
+                        'transition-transform duration-200 ease-out group-hover:scale-105',
                         c.box
                     )}
                 >
-                    {/* Inner top-left highlight */}
-                    <div className="absolute inset-0 rounded-xl bg-linear-to-tr from-white/30 to-transparent" />
+                    {/* Realce superior interno */}
+                    <div className="absolute inset-0 rounded-[0.7rem] bg-linear-to-tr from-white/0 via-white/0 to-white/35" />
 
-                    <Activity className={cn('relative z-10 text-white', c.icon)} />
+                    <PulseMark className={cn('relative z-10 text-white', c.icon)} />
                 </div>
             </div>
 
-            <span className={cn('font-bold tracking-tight', c.text)}>
+            <span className={cn('font-bold tracking-tight leading-none', c.text)}>
                 {isLight ? (
                     <span className="text-white/85">
                         Meu<span className="text-white font-extrabold">Exame</span>
